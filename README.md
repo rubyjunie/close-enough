@@ -6,7 +6,7 @@ Close Enough sends visitors to the closest page when they mistype a URL on any s
 
 Made by [Ruby June](https://heyrubyjune.com/). It began as a way to help people recover from mistyped links on her own website.
 
-[Download Close Enough](https://github.com/rubyjunie/close-enough/archive/refs/heads/main.zip)
+[Download Close Enough](https://github.com/rubyjunie/close-enough/archive/refs/tags/v1.0.0.zip)
 
 ## Try the downloadable starter
 
@@ -17,7 +17,7 @@ Made by [Ruby June](https://heyrubyjune.com/). It began as a way to help people 
 
 ## Add to an existing Cloudflare site
 
-1. Download this repository and copy `index.mjs` into your Worker project.
+1. Download this repository and copy `index.mjs` and `LICENSE` into your Worker project.
 2. List your public destinations and any alternate names in your Worker.
 3. Pass the original request and site response through Close Enough.
 
@@ -38,7 +38,25 @@ export default {
 
 On Cloudflare Pages, add the wrapper to your advanced-mode Worker. On Workers with Static Assets, bind your assets as `ASSETS` and set `run_worker_first = true` under `[assets]`. The asset handler must return HTTP 404 for missing pages. See the [Cloudflare asset binding documentation](https://developers.cloudflare.com/workers/static-assets/binding/).
 
-The same function works in other JavaScript runtimes that provide the standard Fetch `Request` and `Response` APIs. Pass it your router's response after routing has run.
+## Add to an existing JavaScript site
+
+Copy `index.mjs` and `LICENSE` into your project. The matcher has no runtime dependencies. Create it once at startup and call it after your normal router runs:
+
+```js
+import { createRecovery } from './index.mjs';
+
+const recover = createRecovery([
+  { path: '/documentation/', aliases: ['docs'] },
+  { path: '/account/help/', title: 'Account help', aliases: ['support'] },
+]);
+
+export async function handleRequest(request, route) {
+  const response = await route(request);
+  return recover(request, response);
+}
+```
+
+In this example, `/doc` finds the documentation and `/sup` finds the nested help page. Your router must use Fetch API requests and responses and return HTTP 404 for missing pages. Keep your existing redirects and route handling ahead of this step.
 
 ## Matching rules
 
@@ -49,3 +67,7 @@ The same function works in other JavaScript runtimes that provide the standard F
 - Only list public pages that exist. Use the canonical path for each destination, including its usual trailing slash.
 
 Run the tests with `node --test`.
+
+## License
+
+[MIT](LICENSE)
