@@ -4,6 +4,10 @@ For humans who are still typing URL’s and tired of getting 404 pages. Save you
 
 Close Enough sends visitors to the closest page when they mistype a URL on any site where you can handle missing page requests. Use it for a shop, a blog, documentation, a community site, or any other site with public pages. For example, `/hlep` can redirect to `/help/`.
 
+Made by [Ruby June](https://heyrubyjune.com/). It began as a way to help people recover from mistyped links on her own website.
+
+[Download Close Enough](https://github.com/rubyjunie/close-enough/archive/refs/heads/main.zip)
+
 ## Try the downloadable starter
 
 1. Unzip the download. With Node.js installed, open a terminal in the extracted folder and run `npx wrangler dev`.
