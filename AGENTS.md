@@ -44,3 +44,10 @@ Do not fill gaps with guesses. Mark unknown or stale information explicitly. Do 
 A replacement agent must read `AGENTS.md`, `HANDOFF.md` if present, linked project notes, and recent Git history; inspect the actual working tree and remote state; then continue the outstanding objective. Verify old URLs, deployments, access, and test results before relying on them. Do not restart completed work merely because the previous conversation is unavailable.
 
 Keep this agreement current when Ruby states a durable new preference. Preserve project history and describe conflicts explicitly rather than silently overwriting earlier instructions.
+
+
+## Maintained agent handoff folder
+
+Ruby requests a dedicated folder in every project, always kept updated. Read `agent-handoff/WORKING-GUIDE.md` and `agent-handoff/HANDOFF.md` before work. Preserve existing project instructions and history.
+
+Update the handoff at meaningful milestones and before ending each session: current goal, completed work, verified checks, saved/pushed/deployed state, decisions, blockers, and next concrete step. Record new durable preferences in this project's AGENTS.md. Include documentation updates in completed changes and GitHub backups; report blocked uploads. Create this structure in future projects too. This is a working procedure, not unattended synchronization. Never include secrets or raw private conversations.
